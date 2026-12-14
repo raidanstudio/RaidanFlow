@@ -1,0 +1,2 @@
+# Selected upstream. Full installed dependency snapshot: requirements.lock.
+gflow-cli[chain]==0.117.0
