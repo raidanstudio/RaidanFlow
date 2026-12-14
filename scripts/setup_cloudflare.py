@@ -30,11 +30,15 @@ def api(client, method, path, body=None, params=None):
     return payload['result']
 
 
-def validate(domain, email, host):
+def validate_identity(domain, email):
     if not re.fullmatch(r'(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}', domain):
         raise ValueError('Enter a zone name without scheme or path.')
     if not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', email):
         raise ValueError('One exact owner email is required.')
+
+
+def validate(domain, email, host):
+    validate_identity(domain, email)
     if ipaddress.IPv4Address(host) not in ipaddress.ip_network('100.64.0.0/10'):
         raise ValueError('Install on a Mesh IPv4 address first.')
 
